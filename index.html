@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day Trader: 90-Day Learning Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: #222222;
+    --accent: #e8c84a;
+    --accent2: #4af0c8;
+    --accent3: #f05a4a;
+    --text: #e8e8e8;
+    --muted: #666666;
+    --phase1: #e8c84a;
+    --phase2: #4af0c8;
+    --phase3: #f05a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    margin-bottom: 64px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 96px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .meta-item strong {
+    color: var(--text);
+    display: block;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+
+  /* PHASE TABS */
+  .phase-nav {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .phase-tab {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .phase-tab:hover { color: var(--text); }
+
+  .phase-tab.active[data-phase="1"] { background: var(--phase1); color: #000; }
+  .phase-tab.active[data-phase="2"] { background: var(--phase2); color: #000; }
+  .phase-tab.active[data-phase="3"] { background: var(--phase3); color: #fff; }
+
+  /* PHASE PANELS */
+  .phase-panel { display: none; }
+  .phase-panel.active { display: block; animation: fadeUp 0.4s ease both; }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .phase-title-block {}
+
+  .phase-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .phase-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .phase-panel[data-phase="1"] .phase-name { color: var(--phase1); }
+  .phase-panel[data-phase="2"] .phase-name { color: var(--phase2); }
+  .phase-panel[data-phase="3"] .phase-name { color: var(--phase3); }
+
+  .phase-goal {
+    max-width: 340px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* WEEKS */
+  .week {
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+
+  .week:hover { border-color: #333; }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: var(--surface);
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+  }
+
+  .week-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .week-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .phase-panel[data-phase="1"] .week-num { color: var(--phase1); }
+  .phase-panel[data-phase="2"] .week-num { color: var(--phase2); }
+  .phase-panel[data-phase="3"] .week-num { color: var(--phase3); }
+
+  .week-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .week-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .week-toggle {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .week.open .week-toggle { transform: rotate(180deg); }
+
+  .week-body {
+    display: none;
+    background: var(--surface2);
+  }
+
+  .week.open .week-body { display: block; }
+
+  /* KEY CONCEPTS */
+  .concepts-bar {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .concepts-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  .phase-panel[data-phase="1"] .tag { background: rgba(232,200,74,0.12); color: var(--phase1); border: 1px solid rgba(232,200,74,0.2); }
+  .phase-panel[data-phase="2"] .tag { background: rgba(74,240,200,0.1); color: var(--phase2); border: 1px solid rgba(74,240,200,0.18); }
+  .phase-panel[data-phase="3"] .tag { background: rgba(240,90,74,0.1); color: var(--phase3); border: 1px solid rgba(240,90,74,0.18); }
+
+  /* DAYS */
+  .days-grid {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .day-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 36px;
+    gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding: 12px 0;
+    transition: background 0.2s ease;
+    border-radius: 3px;
+  }
+
+  .day-row:last-child { border-bottom: none; }
+
+  .day-row.done {
+    opacity: 0.45;
+  }
+
+  .day-row.done .day-content strong {
+    text-decoration: line-through;
+    text-decoration-color: rgba(255,255,255,0.3);
+  }
+
+  .day-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .day-row.done .day-label {
+    color: #333;
+  }
+
+  /* CHECKBOX */
+  .day-check {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 12px;
+    justify-content: flex-end;
+  }
+
+  .check-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #333;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    color: transparent;
+    font-size: 11px;
+  }
+
+  .check-btn:hover {
+    border-color: #555;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .phase-panel[data-phase="1"] .day-row.done .check-btn {
+    background: var(--phase1);
+    border-color: var(--phase1);
+    color: #000;
+  }
+  .phase-panel[data-phase="2"] .day-row.done .check-btn {
+    background: var(--phase2);
+    border-color: var(--phase2);
+    color: #000;
+  }
+  .phase-panel[data-phase="3"] .day-row.done .check-btn {
+    background: var(--phase3);
+    border-color: var(--phase3);
+    color: #fff;
+  }
+
+  /* WEEK COMPLETION BADGE */
+  .week-complete-badge {
+    display: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+  }
+
+  .phase-panel[data-phase="1"] .week-complete-badge { background: rgba(232,200,74,0.15); color: var(--phase1); border: 1px solid rgba(232,200,74,0.3); }
+  .phase-panel[data-phase="2"] .week-complete-badge { background: rgba(74,240,200,0.1); color: var(--phase2); border: 1px solid rgba(74,240,200,0.25); }
+  .phase-panel[data-phase="3"] .week-complete-badge { background: rgba(240,90,74,0.1); color: var(--phase3); border: 1px solid rgba(240,90,74,0.25); }
+
+  .week.all-done .week-complete-badge { display: inline-block; }
+  .week.all-done .week-header { border-left: 3px solid; }
+  .phase-panel[data-phase="1"] .week.all-done .week-header { border-color: var(--phase1); }
+  .phase-panel[data-phase="2"] .week.all-done .week-header { border-color: var(--phase2); }
+  .phase-panel[data-phase="3"] .week.all-done .week-header { border-color: var(--phase3); }
+
+  .day-content {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .day-content strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .day-content .note {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 3px;
+  }
+
+  /* WEEK FOOTER */
+  .week-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+  }
+
+  .milestone-icon { font-size: 14px; }
+
+  .milestone-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .milestone-text strong {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* RISK BOX */
+  .risk-box {
+    margin-top: 48px;
+    padding: 28px 32px;
+    border: 1px solid rgba(240,90,74,0.3);
+    border-radius: 4px;
+    background: rgba(240,90,74,0.05);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .risk-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+
+  .risk-content {}
+  .risk-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--phase3);
+    margin-bottom: 8px;
+  }
+  .risk-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* PROGRESS BAR */
+  .progress-strip {
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--surface);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+  }
+
+  .progress-seg {
+    height: 100%;
+    flex: 1;
+    border-radius: 1px;
+    opacity: 0.25;
+    transition: opacity 0.3s ease;
+  }
+
+  .progress-seg.done { opacity: 1; }
+
+  /* CHECKBOXES & DAY COMPLETION */
+  .day-row {
+    align-items: flex-start;
+  }
+
+  .day-check {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+    justify-content: flex-end;
+  }
+
+  .check-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: transparent;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .check-btn:hover {
+    border-color: #555;
+    color: var(--muted);
+  }
+
+  .day-row.done .check-btn {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: #000;
+  }
+
+  .day-row.done .day-label {
+    color: #444;
+    text-decoration: line-through;
+    text-decoration-color: #333;
+  }
+
+  .day-row.done .day-content {
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  .day-row.done .day-content strong {
+    color: var(--muted);
+  }
+
+  /* WEEK COMPLETE STATE */
+  .week.all-done {
+    border-color: rgba(74, 240, 200, 0.35);
+  }
+
+  .week.all-done .week-header {
+    background: rgba(74, 240, 200, 0.05);
+  }
+
+  .week-complete-badge {
+    display: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    background: var(--accent2);
+    color: #000;
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-left: 10px;
+    vertical-align: middle;
+    font-weight: 500;
+  }
+
+  .week.all-done .week-complete-badge {
+    display: inline;
+  }
+
+  /* VIDEO SECTION */
+  .videos-section {
+    padding: 16px 24px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .videos-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .videos-label::before {
+    content: '▶';
+    font-size: 8px;
+    color: var(--accent3);
+  }
+
+  .video-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .video-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    background: var(--surface);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .video-card:hover {
+    border-color: #444;
+    background: var(--surface2);
+    transform: translateX(2px);
+  }
+
+  .video-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 3px;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  .video-info { flex: 1; min-width: 0; }
+
+  .video-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+
+  .video-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .video-arrow {
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .phase-nav { flex-direction: column; }
+    .phase-header { flex-direction: column; }
+    .day-row { grid-template-columns: 60px 1fr; }
+    h1 { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="eyebrow">// 90-Day Curriculum</div>
+    <h1>DAY TRADER<br><span>ZERO TO ONE</span></h1>
+    <div class="header-meta">
+      <div class="meta-item"><strong>3 Months</strong>duration</div>
+      <div class="meta-item"><strong>12 Weeks</strong>structured</div>
+      <div class="meta-item"><strong>$0 risked</strong>until month 3</div>
+      <div class="meta-item"><strong>1–2 hrs/day</strong>commitment</div>
+    </div>
+  </header>
+
+  <div class="progress-strip">
+    <div class="progress-label"><span>Course Progress</span><span id="progress-pct">0 / 84 days · 0%</span></div>
+    <div class="progress-track" id="progress-track"></div>
+  </div>
+
+  <nav class="phase-nav">
+    <button class="phase-tab active" data-phase="1" onclick="switchPhase(1)">Phase 1 — Foundation</button>
+    <button class="phase-tab" data-phase="2" onclick="switchPhase(2)">Phase 2 — Technical Skills</button>
+    <button class="phase-tab" data-phase="3" onclick="switchPhase(3)">Phase 3 — Live Simulation</button>
+  </nav>
+
+  <!-- PHASE 1 -->
+  <div class="phase-panel active" data-phase="1">
+    <div class="phase-header">
+      <div class="phase-title-block">
+        <div class="phase-num">// Phase 01 · Weeks 1–4</div>
+        <div class="phase-name">MARKET FOUNDATION</div>
+      </div>
+      <div class="phase-goal">"You can't trade what you don't understand. This month is about learning the language and mechanics of the market before touching a single chart."</div>
+    </div>
+
+    <!-- WEEK 1 -->
+    <div class="week" id="w1">
+      <div class="week-header" onclick="toggleWeek('w1')">
+        <div class="week-label">
+          <div class="week-num">W01</div>
+          <div>
+            <div class="week-title">How Markets Actually Work</div>
+            <div class="week-subtitle">Structure · Participants · Terminology</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">NYSE</span><span class="tag">Nasdaq</span><span class="tag">Market Hours</span><span class="tag">Bid/Ask</span><span class="tag">Spread</span><span class="tag">Volume</span><span class="tag">Market Cap</span><span class="tag">Float</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>What is the stock market?</strong> — How stocks are created, what ownership means, why prices move. Read Investopedia: "Stock Market" overview.<div class="note">// Goal: understand the basic purpose of markets</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Market structure</strong> — NYSE vs Nasdaq, pre-market (4–9:30am), regular hours (9:30am–4pm), after-hours. Learn about market makers and their role.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Core terminology deep dive</strong> — Bid price, ask price, spread, volume, market cap, float, shares outstanding. Write definitions in your own words.<div class="note">// Start a trading glossary journal — add to it daily</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Order types</strong> — Market orders, limit orders, stop-loss orders, stop-limit orders. Understand when and why to use each. This is critical to risk management later.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Watch the market live</strong> — Open a free account on Webull or ThinkorSwim (paper trading mode). Observe AAPL, TSLA, SPY for 30 minutes at open. Write down what you notice.<div class="note">// No trades — just observe and feel the pace</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Review + reinforce</strong> — Re-read your notes, fill gaps. Watch "How the Stock Market Works" by Plain Bagel on YouTube (25 min).</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Rest + preview</strong> — Skim Week 2 topics. Set up your trading journal (Google Sheets or Notion) with columns: Date, Ticker, Setup, Entry, Exit, P&L, Lesson.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=p7HKvqRI_Bo" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How Does the Stock Market Work?</div>
+                <div class="video-meta">The Plain Bagel · ~10 min · Perfect first watch</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=ZCFkWDdmXG8" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Stock Market Order Types Explained</div>
+                <div class="video-meta">Warrior Trading · ~12 min · Market, limit, stop orders</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 1 Milestone:</strong> Can explain market structure and all 4 order types from memory.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 2 -->
+    <div class="week" id="w2">
+      <div class="week-header" onclick="toggleWeek('w2')">
+        <div class="week-label">
+          <div class="week-num">W02</div>
+          <div>
+            <div class="week-title">Reading Stocks & Price Action</div>
+            <div class="week-subtitle">Tickers · Quotes · Candlesticks · Level 2</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Candlestick</span><span class="tag">OHLC</span><span class="tag">Wick/Shadow</span><span class="tag">Level 2</span><span class="tag">Time & Sales</span><span class="tag">Tape Reading</span><span class="tag">Gap Up/Down</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Reading a stock quote</strong> — Open/High/Low/Close (OHLC), 52-week range, average volume, P/E ratio basics. Practice reading 5 different stock pages on Yahoo Finance.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Candlestick charts intro</strong> — What each candle represents (body = open-to-close, wicks = high/low). Compare 1-minute, 5-minute, daily timeframes on the same stock.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Essential candlestick patterns</strong> — Doji, hammer, shooting star, engulfing candles. Learn 6–8 patterns. Read Steve Nison's intro chapter or Investopedia's candlestick series.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Level 2 quotes and Time & Sales</strong> — Understanding the order book (bids vs asks stacked), how to read tape. Watch a YouTube tutorial on Level 2 for beginners (Warrior Trading has good free content).<div class="note">// Level 2 is essential for seeing where price wants to go</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Gap ups and gap downs</strong> — What causes them (earnings, news, pre-market movement). Practice identifying gaps on TSLA or META historical charts in ThinkorSwim.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Chart reading practice</strong> — Pull up 10 random stocks. For each one: identify current trend, recent gaps, key highs and lows. 1 hour exercise.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Review week + glossary update</strong> — Add new terms. Preview: next week is about the most important single concept in trading — risk management.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=5PEHJgeGl3Y" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Candlestick Charts for Beginners</div>
+                <div class="video-meta">Rayner Teo · ~18 min · OHLC, wicks, patterns explained</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=7PWODgKLXrA" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Read Level 2 Quotes</div>
+                <div class="video-meta">Warrior Trading · ~15 min · Order book & tape reading intro</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 2 Milestone:</strong> Can identify 6 candlestick patterns and read a Level 2 screen without confusion.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 3 -->
+    <div class="week" id="w3">
+      <div class="week-header" onclick="toggleWeek('w3')">
+        <div class="week-label">
+          <div class="week-num">W03</div>
+          <div>
+            <div class="week-title">Risk Management — The Most Important Week</div>
+            <div class="week-subtitle">Position Sizing · R:R · PDT Rule · Psychology</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Risk/Reward Ratio</span><span class="tag">Position Size</span><span class="tag">Stop Loss</span><span class="tag">PDT Rule</span><span class="tag">Max Loss/Day</span><span class="tag">Drawdown</span><span class="tag">Win Rate</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>The 1–2% rule</strong> — Never risk more than 1–2% of your account on any single trade. Learn to calculate position size from account size, entry price, and stop-loss level. Practice the math with 10 examples.<div class="note">// This rule alone separates professional traders from gamblers</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Risk/Reward ratio</strong> — The concept of R:R (e.g., risk $50 to make $150 = 1:3 R:R). Why you can be right only 40% of the time and still be profitable with good R:R. Build a simple expectancy calculator in Excel.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>PDT Rule (Pattern Day Trader)</strong> — US rule: if you have under $25,000, you can only make 3 day trades in a rolling 5-day period on a margin account. Strategies to work around it: cash accounts, swing trading, offshore brokers (pros/cons).</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Daily max loss limits</strong> — Professional traders set a hard daily loss limit (e.g., 3% of account). If hit, they stop trading that day. Build this habit mentally now. Learn about "revenge trading" and why it destroys accounts.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Trading psychology intro</strong> — Read chapters 1–3 of "Trading in the Zone" by Mark Douglas (or summaries). Fear, greed, FOMO, overconfidence — learn to name your emotional states while trading.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Build your personal risk rules</strong> — Write out your trading rules doc. Include: max risk per trade, daily loss limit, max number of trades/day, what situations you will NOT trade. This becomes your rulebook.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Review + commit</strong> — Recite your risk rules aloud. This week is non-negotiable knowledge — without it, no technical skill matters.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=3yRTVFWjrGQ" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Risk Management for Day Traders</div>
+                <div class="video-meta">SMB Capital · ~20 min · Position sizing & the 1% rule</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=GkMjSNvSEFc" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Risk/Reward Ratio Explained</div>
+                <div class="video-meta">Rayner Teo · ~14 min · Why R:R matters more than win rate</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 3 Milestone:</strong> Can calculate position size for any trade in under 30 seconds. Risk rules documented.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 4 -->
+    <div class="week" id="w4">
+      <div class="week-header" onclick="toggleWeek('w4')">
+        <div class="week-label">
+          <div class="week-num">W04</div>
+          <div>
+            <div class="week-title">Market Catalysts & News Trading</div>
+            <div class="week-subtitle">Earnings · Economic Data · Sector Rotation · Scanners</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Earnings Report</span><span class="tag">EPS</span><span class="tag">Fed/FOMC</span><span class="tag">CPI/Inflation</span><span class="tag">Short Squeeze</span><span class="tag">Halt</span><span class="tag">Stock Scanner</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>What moves stocks</strong> — Earnings beats/misses, FDA approvals, mergers, CEO changes, macroeconomic reports (CPI, jobs data, Fed meetings). Learn the earnings calendar on Earnings Whispers.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Earnings plays</strong> — EPS (Earnings Per Share), revenue beats vs misses, guidance. Why stocks sometimes fall on good earnings ("sell the news"). Study 3 real past earnings reactions on charts.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>The Fed, interest rates & macro</strong> — How FOMC meetings affect the market. Bond yields, inflation reports (CPI/PCE), and why traders watch them. You don't need to be an economist — just know what the market cares about.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Short squeezes & halts</strong> — What short selling is, how short interest creates squeeze potential (GameStop example). Circuit breakers and trading halts — what triggers them and how to handle them.<div class="note">// Trading during a halt = frozen position. Know this before it happens to you.</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Stock scanners</strong> — Learn to use Finviz (free) or Trade Ideas. Set up basic scans: top % gainers pre-market, high volume movers, stocks with unusual volume. Run a scan and study 3 results.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Month 1 review</strong> — Go through your glossary (should have 50+ terms now). Re-read your risk rules. Write a 1-page summary: "What I know after Month 1."</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Set up for Month 2</strong> — Install ThinkorSwim or Webull desktop. Set your paper trading account to $25,000. Prepare your chart layout: 5-min primary, 1-min secondary, SPY as market reference.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=ARrNYyJEnFI" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Use a Stock Scanner (Finviz)</div>
+                <div class="video-meta">Warrior Trading · ~16 min · Finding momentum stocks pre-market</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=oi9VwQaB2-Q" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How Earnings Reports Move Stocks</div>
+                <div class="video-meta">The Plain Bagel · ~12 min · EPS, guidance, and market reactions</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Month 1 Milestone:</strong> Market structure, risk rules, and catalysts understood. Paper trading platform ready.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-panel" data-phase="2">
+    <div class="phase-header">
+      <div class="phase-title-block">
+        <div class="phase-num">// Phase 02 · Weeks 5–8</div>
+        <div class="phase-name">TECHNICAL MASTERY</div>
+      </div>
+      <div class="phase-goal">"Now you speak the language. Month 2 is about reading charts like a trader — finding entries, exits, and high-probability setups before they happen."</div>
+    </div>
+
+    <!-- WEEK 5 -->
+    <div class="week" id="w5">
+      <div class="week-header" onclick="toggleWeek('w5')">
+        <div class="week-label">
+          <div class="week-num">W05</div>
+          <div>
+            <div class="week-title">Support, Resistance & Trend Lines</div>
+            <div class="week-subtitle">S/R Zones · Breakouts · Trend Direction</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Support</span><span class="tag">Resistance</span><span class="tag">Breakout</span><span class="tag">Breakdown</span><span class="tag">Trend Line</span><span class="tag">Higher Highs</span><span class="tag">Lower Lows</span><span class="tag">Range-Bound</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Support & resistance fundamentals</strong> — Why price bounces at certain levels, the psychology behind S/R (memory of buyers/sellers). Draw S/R on 5 historical charts manually.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Trend identification</strong> — Uptrend (higher highs, higher lows), downtrend (lower highs, lower lows), ranging market. Learn to identify trend direction in under 10 seconds on any chart.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Drawing trend lines</strong> — Rules for valid trend lines (minimum 2 touch points, 3 = confirmed). Practice on 10 charts. Learn about trend line breaks as entry signals.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Breakouts and breakdowns</strong> — What constitutes a real breakout vs a fake-out. Volume confirmation (breakouts need volume). Study 5 historical breakouts — which ones held and why?</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Pre-market S/R levels</strong> — Every morning, identify pre-market high, pre-market low, and prior day close as key levels. Practice this routine: 15 minutes before open every day this week.<div class="note">// This becomes your daily prep ritual as a trader</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Chart annotation practice</strong> — Take 10 charts and annotate: trend, key S/R levels, recent breakouts. Compare your analysis to what actually happened next.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Paper trade prep</strong> — Starting this week, you will observe and paper trade daily. Set your scanner to find top pre-market movers. Write your game plan for Monday.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=8o4b9LFEtbA" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Support and Resistance Explained</div>
+                <div class="video-meta">Rayner Teo · ~22 min · Drawing levels that actually matter</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=wAeRgFIHBu4" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Identify Trend Direction Fast</div>
+                <div class="video-meta">SMB Capital · ~17 min · Higher highs, lower lows, structure</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 5 Milestone:</strong> Can identify trend and draw S/R levels on any chart in under 2 minutes.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 6 -->
+    <div class="week" id="w6">
+      <div class="week-header" onclick="toggleWeek('w6')">
+        <div class="week-label">
+          <div class="week-num">W06</div>
+          <div>
+            <div class="week-title">Technical Indicators</div>
+            <div class="week-subtitle">Moving Averages · RSI · MACD · VWAP · Bollinger Bands</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">SMA</span><span class="tag">EMA</span><span class="tag">RSI</span><span class="tag">MACD</span><span class="tag">VWAP</span><span class="tag">Bollinger Bands</span><span class="tag">ATR</span><span class="tag">Overbought/Sold</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Moving averages</strong> — Simple (SMA) vs Exponential (EMA). Key levels: 9 EMA, 20 EMA, 50 SMA, 200 SMA. How price interacts with MAs as dynamic support/resistance. Add these to your paper trading charts.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>VWAP (Volume Weighted Average Price)</strong> — The single most important intraday indicator. Price above VWAP = bullish bias, below = bearish. How institutions use VWAP. Practice identifying VWAP holds and rejections.<div class="note">// Most day traders treat VWAP as the "fair value" line for the day</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>RSI (Relative Strength Index)</strong> — Momentum oscillator 0–100. Over 70 = overbought, under 30 = oversold. RSI divergence as a reversal signal. Don't trade RSI alone — learn how it confirms other signals.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>MACD</strong> — MACD line, signal line, histogram. Crossovers as entry signals. Best used on 5-min and daily charts. Practice identifying 10 MACD crossovers historically and what happened after.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Bollinger Bands & ATR</strong> — Bands as volatility measure (price touching upper band = extended, lower = oversold). ATR (Average True Range) tells you how much a stock typically moves — critical for setting stop-losses.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Indicator overload warning</strong> — More indicators ≠ better trading. Choose 2–3 max for your setup. Build your personal indicator stack and justify why each one earns its place on your chart.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Paper trade review</strong> — Review every paper trade this week. For each: did you follow your rules? What was the setup? What would you do differently? This review habit = 10x improvement rate.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=7-QqkJfNMNQ" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">VWAP — The Most Important Day Trading Indicator</div>
+                <div class="video-meta">Warrior Trading · ~19 min · How to trade VWAP holds & rejections</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=N29n2TmRCEY" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Moving Averages: The Complete Guide</div>
+                <div class="video-meta">Rayner Teo · ~25 min · SMA vs EMA, dynamic S/R, crossovers</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 6 Milestone:</strong> Using VWAP + 1 oscillator + MAs consistently in paper trades. No indicator overload.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 7 -->
+    <div class="week" id="w7">
+      <div class="week-header" onclick="toggleWeek('w7')">
+        <div class="week-label">
+          <div class="week-num">W07</div>
+          <div>
+            <div class="week-title">Trading Strategies & Setups</div>
+            <div class="week-subtitle">Momentum · Reversals · Opening Range · Scalping</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Momentum Trading</span><span class="tag">Mean Reversion</span><span class="tag">ORB</span><span class="tag">Scalp</span><span class="tag">Pullback Entry</span><span class="tag">Flags & Pennants</span><span class="tag">Cup & Handle</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Momentum trading</strong> — Buying stocks already moving up with volume (the "if it's moving, it will keep moving" approach). Learn Warrior Trading's momentum strategy as a framework. Paper trade 2 momentum setups.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Opening Range Breakout (ORB)</strong> — First 5–15 minutes sets the "opening range." A break above/below with volume = trade signal. One of the most reliable and simple intraday strategies. Practice identifying and paper trading ORBs daily this week.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Pullback entries</strong> — Instead of chasing, wait for a stock to pull back to VWAP or a moving average, then enter as it bounces. Lower risk than momentum chasing. Identify 5 historical pullback-to-VWAP entries.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Chart patterns for day trading</strong> — Bull flag, bear flag, pennant, ascending/descending triangle. These are continuation patterns — price pauses before continuing in the same direction. Identify them in real-time during the session.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Mean reversion / reversal trades</strong> — When a stock is extremely extended (far from VWAP, RSI over 80), it often snaps back. This is counter-trend trading — higher risk, higher reward. Study carefully before using it.<div class="note">// Only trade reversals once you're consistently profitable with momentum first</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Choose YOUR strategy</strong> — After testing 3+ approaches, which fits your personality? Scalper (quick trades, small gains), momentum trader (ride the wave), or swing-day hybrid? Write a 1-page "trading style" document.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Paper trading stats check</strong> — Pull your last 2 weeks of paper trades. Calculate: win rate %, average win size, average loss size, overall P&L. Look for patterns in what's working.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=oTyFdBcKRn0" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Opening Range Breakout Strategy</div>
+                <div class="video-meta">SMB Capital · ~21 min · The ORB setup step by step</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=EGE9RP2aDj4" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Bull Flag & Bear Flag Patterns</div>
+                <div class="video-meta">Warrior Trading · ~18 min · How to trade momentum continuation</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 7 Milestone:</strong> Trading 1–2 defined setups consistently in paper trading. Stats tracked.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 8 -->
+    <div class="week" id="w8">
+      <div class="week-header" onclick="toggleWeek('w8')">
+        <div class="week-label">
+          <div class="week-num">W08</div>
+          <div>
+            <div class="week-title">Pre-Market Prep & Trade Management</div>
+            <div class="week-subtitle">Watchlist · Entries · Scaling · Exits</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Watchlist</span><span class="tag">Scaling In/Out</span><span class="tag">Partial Profit</span><span class="tag">Trailing Stop</span><span class="tag">Risk:Reward</span><span class="tag">Entry Trigger</span><span class="tag">Time-Based Exit</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Build a daily pre-market routine</strong> — 8:00am: check futures (SPY, QQQ direction). 8:30am: scan for top pre-market movers. 8:45am: mark S/R levels on your top 3 watchlist stocks. 9:15am: finalize your game plan. Practice this every day.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Entry triggers</strong> — You need a specific trigger to enter, not "I think it'll go up." Examples: first 5-min candle close above VWAP with volume, bull flag breakout on 1-min, bounce off 9 EMA. Define your exact entry criteria.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Scaling in and out</strong> — Instead of all-in/all-out, learn to take partial profits at resistance, then let the rest run. This locks in gains while giving upside potential. Practice in paper trading this week.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Stop-loss placement</strong> — Stop below the low of the entry candle, below a key S/R level, or based on ATR. Stops should be logical (not random round numbers). Practice setting stops on every paper trade this week without exception.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Exit strategies</strong> — Trailing stops, time-based exits (exit before 3:30pm volatility if swing-prone), target-based exits (exit at 2:1 R:R). Learn that exits are harder than entries — most traders hold too long or exit too early.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Month 2 review</strong> — Compile all paper trades (should be 30–50 by now). What is your win rate? Average R:R? Biggest mistake pattern? Write a honest 1-page self-assessment.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Readiness check for Month 3</strong> — Are you following your rules consistently? Is your win rate above 40% in paper trading? If yes, proceed to Month 3 (real money simulation). If no, stay in paper trading longer — it's not a race.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=eynxyoKgpng" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Build a Pre-Market Routine</div>
+                <div class="video-meta">Warrior Trading · ~20 min · Morning prep that professional traders use</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=jhPpZBTzJ_4" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Scale In and Out of Trades</div>
+                <div class="video-meta">SMB Capital · ~16 min · Partials, trailing stops, letting winners run</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Month 2 Milestone:</strong> Defined setup, clear entry trigger, stop-loss on every trade, 40%+ win rate in paper.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-panel" data-phase="3">
+    <div class="phase-header">
+      <div class="phase-title-block">
+        <div class="phase-num">// Phase 03 · Weeks 9–12</div>
+        <div class="phase-name">LIVE SIMULATION</div>
+      </div>
+      <div class="phase-goal">"This is where everything you've learned gets tested under pressure. Emotions change everything when real money is involved. Start tiny. Focus on execution, not profits."</div>
+    </div>
+
+    <!-- WEEK 9 -->
+    <div class="week" id="w9">
+      <div class="week-header" onclick="toggleWeek('w9')">
+        <div class="week-label">
+          <div class="week-num">W09</div>
+          <div>
+            <div class="week-title">Broker Setup & Micro-Sizing</div>
+            <div class="week-subtitle">Broker Selection · Commissions · First Real Trades</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Commission</span><span class="tag">Slippage</span><span class="tag">Pattern Day Trader</span><span class="tag">Margin</span><span class="tag">Cash Account</span><span class="tag">Buying Power</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Choosing a broker</strong> — Compare: Webull (good for beginners, free), TD Ameritrade/Schwab ThinkorSwim (best platform, free), Interactive Brokers (lowest commissions for active traders). Open your real account. Start with only $500–$2,000.<div class="note">// Never fund a new trading account with money you can't afford to lose completely</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Understanding commissions & fees</strong> — Most brokers are commission-free for stocks, but watch for: options fees, short-selling fees (hard-to-borrow fees), platform fees. Calculate how fees affect your P&L at different trade sizes.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Cash account vs margin account</strong> — Cash account: no PDT restriction but cash settles in T+1 day. Margin account: PDT applies (need $25k for unlimited day trades), but gives leverage. For beginners: cash account is safer.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>First real trade — 1 share only</strong> — Make your first real trade using your exact paper trading setup. Trade only 1 share. The goal is not profit — it's experiencing the emotional difference between paper and real. Journal every feeling.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>Slippage in real markets</strong> — Notice how your fill price may differ from expected (especially with market orders). Learn to use limit orders to control entry price. This week: use limit orders for every trade.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Emotional debrief</strong> — Write in your trading journal: How did it feel different with real money? Did you hesitate? Move your stop? Exit early? These are the behaviors to correct. They're extremely common — don't judge, just observe.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Micro-sizing plan</strong> — For the next 4 weeks, your maximum position size is 10 shares. You are buying execution discipline, not profits. Write this rule on a sticky note near your screen.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=lMf_MJ0YTQM" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Best Brokers for Day Trading Beginners</div>
+                <div class="video-meta">Warrior Trading · ~17 min · Webull vs ThinkorSwim vs IBKR compared</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=HMQn7K0imag" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">My First Real Trade — What I Learned</div>
+                <div class="video-meta">SMB Capital · ~14 min · The psychology shift from paper to live</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 9 Milestone:</strong> Real account open, first trade placed, emotional journal started. Max 10 shares/trade.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 10 -->
+    <div class="week" id="w10">
+      <div class="week-header" onclick="toggleWeek('w10')">
+        <div class="week-label">
+          <div class="week-num">W10</div>
+          <div>
+            <div class="week-title">Rule Discipline & Journaling</div>
+            <div class="week-subtitle">Process Over Outcome · Trade Review · Pattern Recognition</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Trade Journal</span><span class="tag">Rule Violation</span><span class="tag">FOMO</span><span class="tag">Revenge Trade</span><span class="tag">Process Goals</span><span class="tag">Expectancy</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Process over outcome</strong> — A losing trade that followed all your rules is a WIN. A profitable trade that broke your rules is a LOSS. This mindset is the foundation of long-term profitability. Evaluate this week's trades by rule adherence, not P&L.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Advanced trade journaling</strong> — For every trade: screenshot entry and exit with annotations. Record: setup name, planned vs actual stop, planned vs actual target, emotional state, rule violations (if any). Trade Ideas or Tradervue can automate the data capture.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Identifying your personal mistake patterns</strong> — Review 2 weeks of real trades. Find your top 3 recurring mistakes (chasing entries, not taking stops, FOMO trades). These become your personal improvement targets.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Revenge trading</strong> — The #1 account killer. After a loss, the urge to "make it back immediately" leads to breaking every rule. Implement a rule: after 2 consecutive losses, close the platform for 30 minutes. No exceptions.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>FOMO management</strong> — You will miss trades. You will watch stocks run 30% without you. The correct response: "That wasn't my setup." Missing a trade costs $0. Chasing a trade you don't understand can cost your account.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Weekly stats review ritual</strong> — Every Saturday: update your trading stats spreadsheet. Calculate expectancy = (Win Rate × Avg Win) - (Loss Rate × Avg Loss). Positive expectancy = viable strategy. Negative = needs work.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Read: "The Psychology of Money" ch. 1–5</strong> — Morgan Housel's lessons on behavior and money apply directly to trading. Especially the chapter on "Tails, You Win" about how rare big wins drive results.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=3OhRVuzKCcs" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Keep a Trading Journal (The Right Way)</div>
+                <div class="video-meta">SMB Capital · ~18 min · What to track and how to review it</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=rMlMQfKjQKs" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Trading Psychology — Overcoming FOMO & Revenge Trading</div>
+                <div class="video-meta">Rayner Teo · ~20 min · The mental game of staying disciplined</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 10 Milestone:</strong> 20+ real trades journaled. Top 3 personal mistakes identified and being actively managed.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 11 -->
+    <div class="week" id="w11">
+      <div class="week-header" onclick="toggleWeek('w11')">
+        <div class="week-label">
+          <div class="week-num">W11</div>
+          <div>
+            <div class="week-title">Refining Your Edge</div>
+            <div class="week-subtitle">A/B Testing Setups · Time-of-Day Analysis · Sector Awareness</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Trading Edge</span><span class="tag">Sector Momentum</span><span class="tag">Time of Day</span><span class="tag">Relative Strength</span><span class="tag">Beta</span><span class="tag">Correlation</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>What is a trading edge?</strong> — Your edge is anything that tilts probability in your favor when done consistently. Analyze your last 30 trades: which setup has the best win rate AND R:R combined? That's your primary edge. Trade only that for the rest of this week.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Time-of-day analysis</strong> — 9:30–10:30am: highest volatility (best for momentum). 10:30am–12pm: often choppy (many pros stop trading). 12–2pm: lunch lull (low volume, unpredictable). 2–4pm: second wave of activity. Track which hours your wins cluster in.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Sector rotation</strong> — Money rotates between sectors (tech, energy, healthcare, financials). When SPY is down but energy stocks are up, energy is leading. Learn to use Finviz's heat map to see sector momentum daily before market open.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Relative strength & beta</strong> — Relative strength: a stock outperforming the broader market when market is up (buy these) or holding up when market is down (very strong). Beta: how much a stock moves relative to the S&P 500. High beta = more volatile = higher risk/reward.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>SPY as your guide</strong> — Before any trade, check SPY direction. Trading against the market is possible but much harder. Most beginning traders should only go long when SPY is green and trending up, only short when SPY is clearly downtrending.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Setup A/B analysis</strong> — Compare your ORB trades vs your VWAP pullback trades (or whichever 2 setups you've been testing). Which has better stats? Consider eliminating the weaker one and doubling down on what works.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Write your trading playbook v1.0</strong> — Document: your top 1–2 setups, exact entry criteria, stop placement rules, target rules, daily routine, and risk rules. This becomes your operating manual. Review it before every trading session.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=HiMbkRcf_jk" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">What is a Trading Edge? (And How to Find Yours)</div>
+                <div class="video-meta">SMB Capital · ~22 min · Data-driven edge identification</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=NzBRjksAkxI" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Use Sector Rotation to Find Trades</div>
+                <div class="video-meta">Warrior Trading · ~15 min · Reading the market's daily hot sectors</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-text"><strong>Week 11 Milestone:</strong> Trading playbook v1.0 written. Primary edge identified with data to support it.</span>
+      </div>
+    </div>
+
+    <!-- WEEK 12 -->
+    <div class="week" id="w12">
+      <div class="week-header" onclick="toggleWeek('w12')">
+        <div class="week-label">
+          <div class="week-num">W12</div>
+          <div>
+            <div class="week-title">90-Day Assessment & The Path Forward</div>
+            <div class="week-subtitle">Performance Review · Scaling Plan · Ongoing Learning</div>
+          </div>
+        </div>
+        <div class="week-toggle">↓</div>
+      </div>
+      <div class="week-body">
+        <div class="concepts-bar">
+          <span class="concepts-label">Key Terms</span>
+          <span class="tag">Sharpe Ratio</span><span class="tag">Max Drawdown</span><span class="tag">Profit Factor</span><span class="tag">Scaling</span><span class="tag">Monthly Review</span><span class="tag">Continuous Improvement</span>
+        </div>
+        <div class="days-grid">
+          <div class="day-row">
+            <div class="day-label">MON</div>
+            <div class="day-content"><strong>Full 90-day performance review</strong> — Pull every trade from all 3 months. Calculate: total win rate, profit factor (gross wins ÷ gross losses, want above 1.5), max drawdown (biggest peak-to-trough loss), best and worst weeks. Be brutally honest.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">TUE</div>
+            <div class="day-content"><strong>Scaling criteria</strong> — Increase share size ONLY when: consistent positive expectancy over 50+ trades, max daily loss rule not breached in past 3 weeks, no revenge trading in past month. Scale by 25% at a time, not by doubling.<div class="note">// Premature scaling is the most common mistake for traders who were doing well</div></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">WED</div>
+            <div class="day-content"><strong>Tax & accounting basics</strong> — Day trading income is taxed as short-term capital gains (ordinary income rate in the US). Learn about wash-sale rule, Section 475 Mark-to-Market election (for full-time traders), and keeping detailed records from day one.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">THU</div>
+            <div class="day-content"><strong>Ongoing education resources</strong> — Books to read next: "Reminiscences of a Stock Operator" (Livermore), "One Good Trade" (Mike Bellafiore), "Market Wizards" (Schwager). Communities: r/Daytrading (critical eye), SMB Capital YouTube (free, high quality).</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">FRI</div>
+            <div class="day-content"><strong>The longer journey</strong> — Most successful day traders take 1–3 years to become consistently profitable. Month 3 is not the end of learning — it's the beginning of trading with structure. Set a 6-month goal and a 12-month goal today.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SAT</div>
+            <div class="day-content"><strong>Playbook v2.0</strong> — Update your trading playbook based on everything learned in Month 3. It should now be more specific, more honest about your weaknesses, and clearer on what you will and won't trade.</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">SUN</div>
+            <div class="day-content"><strong>Celebrate the foundation</strong> — You have done in 90 days what most aspiring traders never do: built a systematic, rules-based approach before risking significant capital. That discipline is rarer and more valuable than any single strategy.</div>
+          </div>
+        </div>
+        <div class="videos-section">
+          <div class="videos-label">Watch This Week</div>
+          <div class="video-cards">
+            <a class="video-card" href="https://www.youtube.com/watch?v=1kVGS-FLlF8" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">How to Review Your Trading Performance</div>
+                <div class="video-meta">SMB Capital · ~24 min · Profit factor, drawdown, scaling criteria</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+            <a class="video-card" href="https://www.youtube.com/watch?v=J7NJJQB5P4s" target="_blank">
+              <div class="video-thumb">📺</div>
+              <div class="video-info">
+                <div class="video-title">Lessons from 5 Years of Day Trading</div>
+                <div class="video-meta">Warrior Trading · ~28 min · Hard truths, what actually works long-term</div>
+              </div>
+              <div class="video-arrow">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="week-footer">
+        <span class="milestone-icon">🏆</span>
+        <span class="milestone-text"><strong>90-Day Milestone:</strong> Complete performance review done. Playbook v2.0 written. Scaling criteria defined. Ready for Month 4.</span>
+      </div>
+    </div>
+
+    <div class="risk-box">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-content">
+        <div class="risk-title">The Honest Reality</div>
+        <div class="risk-text">Studies show 70–80% of retail day traders lose money, with most quitting within 2 years. The traders who succeed share three traits: they treat losses as tuition (not failures), they never risk money they need to live on, and they continuously study their own performance data. This curriculum gives you the structure — the rest is discipline and time.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── STORAGE ───────────────────────────────────────────────────
+  const STORAGE_KEY = 'daytrader_checked_days_v2';
+  function loadChecked() {
+    try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); }
+    catch { return new Set(); }
+  }
+  function saveChecked(set) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); } catch {}
+  }
+  let checked = loadChecked();
+
+  // ── INJECT CHECKBOXES ─────────────────────────────────────────
+  function injectCheckboxes() {
+    document.querySelectorAll('.week').forEach(week => {
+      const weekId = week.id;
+
+      // Inject COMPLETE badge into week title span
+      const titleEl = week.querySelector('.week-title');
+      if (titleEl && !titleEl.querySelector('.week-complete-badge')) {
+        const badge = document.createElement('span');
+        badge.className = 'week-complete-badge';
+        badge.textContent = 'COMPLETE';
+        titleEl.appendChild(badge);
+      }
+
+      week.querySelectorAll('.day-row').forEach((row, i) => {
+        if (row.querySelector('.check-btn')) return; // already injected
+        const key = `${weekId}-${i}`;
+
+        // Widen grid for checkbox column
+        row.style.gridTemplateColumns = '72px 1fr 36px';
+
+        const checkDiv = document.createElement('div');
+        checkDiv.className = 'day-check';
+
+        const btn = document.createElement('button');
+        btn.className = 'check-btn';
+        btn.setAttribute('aria-label', 'Mark day complete');
+        btn.dataset.key = key;
+        btn.textContent = '✓';
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleDay(key, row, week);
+        });
+
+        checkDiv.appendChild(btn);
+        row.appendChild(checkDiv);
+
+        if (checked.has(key)) row.classList.add('done');
+      });
+
+      checkWeekComplete(week);
+    });
+  }
+
+  // ── TOGGLE DAY ────────────────────────────────────────────────
+  function toggleDay(key, row, week) {
+    if (checked.has(key)) {
+      checked.delete(key);
+      row.classList.remove('done');
+    } else {
+      checked.add(key);
+      row.classList.add('done');
+    }
+    saveChecked(checked);
+    checkWeekComplete(week);
+    updateProgress();
+  }
+
+  // ── WEEK COMPLETE CHECK ───────────────────────────────────────
+  function checkWeekComplete(week) {
+    const rows = week.querySelectorAll('.day-row');
+    const allDone = rows.length > 0 && [...rows].every(r => r.classList.contains('done'));
+    week.classList.toggle('all-done', allDone);
+  }
+
+  // ── PHASE TABS ────────────────────────────────────────────────
+  function switchPhase(num) {
+    document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.phase-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`.phase-tab[data-phase="${num}"]`).classList.add('active');
+    document.querySelector(`.phase-panel[data-phase="${num}"]`).classList.add('active');
+  }
+
+  // ── ACCORDION ─────────────────────────────────────────────────
+  function toggleWeek(id) {
+    const week = document.getElementById(id);
+    const wasOpen = week.classList.contains('open');
+    document.querySelectorAll('.week.open').forEach(w => w.classList.remove('open'));
+    if (!wasOpen) week.classList.add('open');
+    updateProgress();
+  }
+
+  // ── PROGRESS BAR ──────────────────────────────────────────────
+  function updateProgress() {
+    const track = document.getElementById('progress-track');
+    const pct = document.getElementById('progress-pct');
+    const phases = [
+      { weeks: ['w1','w2','w3','w4'], color: 'var(--phase1)' },
+      { weeks: ['w5','w6','w7','w8'], color: 'var(--phase2)' },
+      { weeks: ['w9','w10','w11','w12'], color: 'var(--phase3)' },
+    ];
+
+    track.innerHTML = '';
+    let totalDays = 0, doneDays = 0;
+
+    phases.forEach(phase => {
+      phase.weeks.forEach(wId => {
+        const week = document.getElementById(wId);
+        if (!week) return;
+        const rows = week.querySelectorAll('.day-row');
+        const weekDone = [...rows].filter((_, i) => checked.has(`${wId}-${i}`)).length;
+        totalDays += rows.length;
+        doneDays += weekDone;
+
+        const seg = document.createElement('div');
+        seg.className = 'progress-seg';
+        seg.style.background = phase.color;
+        seg.style.opacity = rows.length > 0 ? 0.12 + (weekDone / rows.length) * 0.88 : 0.12;
+        if (weekDone === rows.length && rows.length > 0) seg.classList.add('done');
+        track.appendChild(seg);
+      });
+    });
+
+    const pctNum = totalDays > 0 ? Math.round((doneDays / totalDays) * 100) : 0;
+    pct.textContent = `${doneDays} / ${totalDays} days · ${pctNum}%`;
+  }
+
+  // ── INIT ──────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    injectCheckboxes();
+    updateProgress();
+  });
+</script>
+</body>
+</html>
